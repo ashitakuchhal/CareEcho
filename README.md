@@ -1,97 +1,316 @@
 # CareEcho — Voice-First Multilingual Patient Care & Documentation
 
-> **Hackathon Prototype Notice:** CareEcho uses fictional demonstration data and demo role switching. It is **not** clinically certified, does **not** diagnose conditions, prescribe medications, or replace hospital medical records or emergency care.
+<p align="center">
+  <strong>Speak naturally. Record accurately. Coordinate care seamlessly.</strong>
+</p>
 
-CareEcho helps patients — especially elderly individuals, postoperative patients, and people with limited mobility — communicate everyday health experiences through natural speech and converts those updates into structured, confirmed, timestamped records shared across authorized care teams..
+CareEcho is a voice-first, multilingual patient care and documentation platform that transforms everyday spoken health updates into structured, confirmed, timestamped records accessible to authorized members of a patient's care team.
 
-## Key Features
+Designed especially for elderly individuals, postoperative patients, and people with limited mobility, CareEcho simplifies health reporting through natural speech, multilingual support, and an interconnected care management system.
 
-- **Voice-First 6-Step Workflow:** Initiation with spoken prompt, continuous/interim live transcription (with adjustable pause tolerance for elderly/hesitant speech), local multi-clause NLP extraction, single-question clarification, spoken readback with verbal/button confirmation (`Yes`, `Change it`, `Repeat`, `Cancel`), and persistent SQLite storage.
-- **No Paid API Keys Required:** Local rule-based multilingual parser (`server/nlpExtractor.ts`) and browser-native `SpeechRecognition` / `SpeechSynthesis` APIs, with full manual text-entry fallbacks.
-- **Multilingual Support (5 Languages):** English (`en-IN`), Hindi (`hi-IN`), Tamil (`ta-IN`), Marathi (`mr-IN`), and Bengali (`bn-IN`), including mixed-language code-switching (Hinglish & Tanglish).
-- **Seven Interconnected Sections Sharing One Patient Record:**
-  1. **Patient Journal** — Daily pain, sleep, mood, and symptom observations with voice/manual entry and audit-tracked corrections.
-  2. **Medication Tracker** — Fictional prescribed schedules, missed-dose reporting (`Reported – Pending Verification`), and clinician-only administration verification.
-  3. **Doctor's Dashboard** — Assigned patients, flagged urgent observations, longitudinal pain/sleep trends, and clinical history.
-  4. **Nursing Log** — Vital signs (BP, HR, Temp, SpO2), shift notes, voice-to-vitals preview/confirm, and pending missed-dose verification.
-  5. **Physiotherapy & Recovery** — Exercises, walking steps, assistance levels, rehabilitation milestones, and mobility charts.
-  6. **Caregiver Portal** — Linked patient updates strictly scoped by patient-controlled sharing permissions.
-  7. **Progress & Insights** — Unified chronological timeline, real-data Recharts trends (never fabricated), adherence summary, and audit trail.
-- **Safety & Urgent Flagging:** Configurable demonstration escalation rules (e.g., severe breathing difficulty, chest pain, loss of consciousness, severe bleeding) that flag records and notify assigned clinicians immediately.
+> **Hackathon Prototype Notice**
+>
+> CareEcho uses fictional demonstration data and demo role switching. It is not clinically certified, does not diagnose medical conditions, prescribe medications, or replace official hospital medical records or emergency care.
 
-## Technology Stack
+---
 
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide React, Recharts
-- **Backend:** Node.js 24, Express
-- **Database:** SQLite (`node:sqlite` built-in `DatabaseSync`) with persistent storage
-- **Voice:** Browser Web Speech API (`SpeechRecognition` & `SpeechSynthesis`) with manual text fallback
+## ✨ Key Features
 
-## Project Structure
+### 1. Voice-First Patient Reporting
+
+CareEcho uses a six-step voice interaction workflow to make health documentation conversational and accessible.
+
+| Step | Function | Description |
+|---|---|---|
+| 1 | Initiation | Starts with a spoken prompt to the patient. |
+| 2 | Live Transcription | Captures speech continuously, with adjustable pause tolerance for elderly or hesitant speakers. |
+| 3 | NLP Extraction | Extracts multiple symptoms and observations using a local rule-based parser. |
+| 4 | Clarification | Asks a single follow-up question when information is incomplete or ambiguous. |
+| 5 | Readback & Confirmation | Reads the interpreted information aloud for patient verification. |
+| 6 | Persistent Storage | Saves confirmed records to SQLite with timestamps and audit tracking. |
+
+Patients can respond using voice or buttons:
+
+- **Yes** — Confirm the interpreted information.
+- **Change it** — Correct the information.
+- **Repeat** — Hear the interpretation again.
+- **Cancel** — Discard the current entry.
+
+### 2. Multilingual Communication
+
+CareEcho supports five Indian languages, including regional speech recognition and mixed-language conversations.
+
+| Language | Speech Locale | Support |
+|---|---|---|
+| English | `en-IN` | Full UI and speech workflow |
+| Hindi | `hi-IN` | Full UI and speech workflow |
+| Tamil | `ta-IN` | Full UI and speech workflow |
+| Marathi | `mr-IN` | Full UI and speech workflow |
+| Bengali | `bn-IN` | Full UI and speech workflow |
+
+**Code-switching support:**
+- Hinglish (Hindi + English)
+- Tanglish (Tamil + English)
+- Mixed-language phrases and regional accents on a best-effort basis.
+
+### 3. Seven Interconnected Modules
+
+All seven sections operate using a shared patient record, ensuring that updates remain consistent across the care team.
+
+| Module | Key Capabilities |
+|---|---|
+| **Patient Journal** | Daily pain, sleep, mood, and symptom reporting through voice or manual entry. Includes audit-tracked corrections. |
+| **Medication Tracker** | Fictional prescription schedules, missed-dose reporting, and clinician-only administration verification. |
+| **Doctor's Dashboard** | Assigned patient overview, urgent observation flags, longitudinal pain and sleep trends, and clinical history. |
+| **Nursing Log** | Blood pressure, heart rate, temperature, SpO₂, shift notes, voice-to-vitals preview and confirmation, and pending missed-dose verification. |
+| **Physiotherapy & Recovery** | Exercise tracking, walking steps, assistance levels, rehabilitation milestones, and mobility charts. |
+| **Caregiver Portal** | Linked patient updates with access strictly controlled by patient sharing permissions. |
+| **Progress & Insights** | Unified chronological timeline, real-data Recharts visualizations, medication adherence summaries, and audit trail. |
+
+### 4. Safety & Urgent Observation Flagging
+
+CareEcho includes configurable demonstration escalation rules to identify potentially urgent observations.
+
+Example triggers include:
+
+- Severe breathing difficulty
+- Chest pain
+- Loss of consciousness
+- Severe bleeding
+
+When a configured trigger is detected, the corresponding record is flagged and assigned clinicians are notified immediately within the prototype workflow.
+
+**Important:** These are illustrative rules, not clinically validated thresholds or medical triage recommendations.
+
+### 5. Privacy, Permissions & Auditability
+
+- Patient-controlled caregiver sharing permissions.
+- Role-based access for patients, doctors, nurses, physiotherapists, and caregivers.
+- Audit-tracked corrections and record updates.
+- Clinician-only verification of medication administration.
+- Raw microphone audio is not recorded or stored by CareEcho.
+- Persistent SQLite storage for demonstration records.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Icons | Lucide React |
+| Data Visualization | Recharts |
+| Backend | Node.js 24, Express |
+| Database | SQLite (`node:sqlite`, `DatabaseSync`) |
+| Speech Recognition | Browser Web Speech API (`SpeechRecognition`) |
+| Speech Output | Browser Web Speech API (`SpeechSynthesis`) |
+| Deployment | Docker, Docker Compose |
+
+### No Paid API Keys Required
+
+CareEcho is designed to run without paid third-party API keys.
+
+- Speech recognition and speech synthesis use browser-native Web Speech APIs.
+- Multilingual text extraction uses a locally implemented rule-based NLP parser.
+- Data persistence uses SQLite.
+- Manual text-entry alternatives are available when browser speech features are unsupported.
+
+---
+
+## 🏗️ Project Architecture
 
 ```text
 CareEcho/
-├── client/                  # React + Vite + Tailwind frontend
+│
+├── client/                       # React + Vite + Tailwind frontend
 │   └── src/
-│       ├── components/      # Reusable VoiceAssistantModal
-│       ├── i18n/            # Translations (en-IN, hi-IN, ta-IN, mr-IN, bn-IN)
-│       ├── sections/        # All 7 sections + About CareEcho
-│       └── utils/           # Browser SpeechRecognition & SpeechSynthesis helpers
-├── database/                # SQLite connection, schema, and fictional demo seed data
-├── server/                  # Express API, role permissions, audit logger, local NLP extractor
-├── shared/                  # Shared TypeScript domain types
+│       ├── components/            # Reusable VoiceAssistantModal
+│       ├── i18n/                  # Multilingual translations
+│       │   ├── en-IN
+│       │   ├── hi-IN
+│       │   ├── ta-IN
+│       │   ├── mr-IN
+│       │   └── bn-IN
+│       ├── sections/              # Seven modules + About CareEcho
+│       └── utils/                 # Speech recognition and synthesis
+│
+├── database/                      # SQLite connection, schema, demo seeds
+│
+├── server/
+│   ├── API routes                 # Express API
+│   ├── role permissions           # Role-based access control
+│   ├── audit logger               # Record change tracking
+│   └── nlpExtractor.ts            # Local NLP extraction
+│
+├── shared/                        # Shared TypeScript domain types
+│
 ├── Dockerfile
 ├── docker-compose.yml
 ├── .env.example
 └── package.json
 ```
 
-## Running with Docker (Recommended)
+---
 
-Launch the full application with one command (no `.env` or API keys needed):
+## 🚀 Getting Started
+
+### Option 1: Docker (Recommended)
+
+**Prerequisites:** Docker and Docker Compose.
+
+Clone the repository:
+
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd CareEcho
+```
+
+Build and launch the application:
 
 ```bash
 docker compose up --build
 ```
 
-Then open **http://localhost:3000** in your browser.  
-SQLite records persist across container restarts via the `careecho-data` Docker volume (`/app/data/careecho.db`).
+Open the application:
 
-Health check endpoint: `GET http://localhost:3000/api/health`
+**http://localhost:3000**
 
-## Running Locally (Development or Production Build)
+No `.env` configuration or paid API keys are required for the default demonstration setup.
 
-Requires Node.js 22.5+ (tested on Node 24/26):
+**Persistent Storage:** SQLite records persist across container restarts using the `careecho-data` Docker volume.
+
+Database location inside the container:
+
+```text
+/app/data/careecho.db
+```
+
+**Health Check:**
+
+```http
+GET http://localhost:3000/api/health
+```
+
+### Option 2: Local Development
+
+**Prerequisites:**
+- Node.js 22.5 or later (tested with Node.js 24/26).
+- npm.
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Build the application:
+
+```bash
 npm run build
+```
+
+Start the application:
+
+```bash
 npm start
 ```
 
-Open **http://localhost:3000** (or run `npm run dev` for Vite hot reload on port 5173 + Express API on port 3000).
+Open:
 
-## Demo Login Instructions
+**http://localhost:3000**
 
-On the initial screen, select any fictional demonstration account:
+For frontend development with Vite hot reload:
 
-- **Patient:** Raghavendra Rao (`CE-PAT-1001`), Meenakshi Sundaram (`CE-PAT-1002`), or Subhashini Kulkarni (`CE-PAT-1003`)
-- **Doctor:** Dr. Ananya Deshmukh (assigned to all 3 demo patients)
-- **Nurse:** Nurse Kavita Nair (assigned to all 3 demo patients)
-- **Physiotherapist:** Arjun Menon, PT (assigned to `CE-PAT-1001`, `CE-PAT-1002`, `CE-PAT-1003`)
-- **Family Caregiver:** Priya Rao (linked **only** to `CE-PAT-1001` with patient-controlled sharing permissions)
+```bash
+npm run dev
+```
 
-You can also switch between demo roles at any time using the top-bar **Demo Role Switcher** for live hackathon evaluation.
+The development frontend runs on port `5173`, while the Express API runs on port `3000`.
 
-## Supported Languages & Browser Speech Limitations
+---
 
-- Supported UI & speech locales: `en-IN`, `hi-IN`, `ta-IN`, `mr-IN`, `bn-IN`.
-- `SpeechRecognition` support varies by browser (best supported in desktop/Android Chrome and Edge; unsupported in some browsers/headless environments).
-- Regional Indian accents, elderly speech cadence, and code-switched phrases are supported on a best-effort basis. CareEcho **always** displays the raw recognized transcript for manual correction and provides full manual text entry and quick demo chips when microphone access is unavailable.
+## 👥 Demo Login Credentials
 
-## Known Prototype, Safety & Privacy Limitations
+CareEcho includes fictional demonstration accounts for evaluating different user experiences.
 
-1. **Demo Authentication:** Role selection uses a header-based demo account switcher (`x-user-id`) for hackathon demonstration only — do not deploy without real authentication, session tokens, and HTTPS.
-2. **Non-Diagnostic Scope:** CareEcho is a documentation and care-coordination tool. It never diagnoses conditions, prescribes drugs, or recommends modifying medication doses.
-3. **Illustrative Escalation Rules:** Urgent symptom triggers are prototype examples and must be reviewed, configured, and approved by a participating healthcare facility prior to any clinical use.
-4. **Audio Privacy:** CareEcho does not record or store raw microphone audio. When browser speech recognition is active, the browser itself may process audio through its built-in speech service.
-5. **Fictional Data Only:** All pre-seeded patients, prescriptions, and clinical logs are completely fictional demonstration records.
+| Role | Demo Account | Patient Access |
+|---|---|---|
+| Patient | Raghavendra Rao (`CE-PAT-1001`) | Own record |
+| Patient | Meenakshi Sundaram (`CE-PAT-1002`) | Own record |
+| Patient | Subhashini Kulkarni (`CE-PAT-1003`) | Own record |
+| Doctor | Dr. Ananya Deshmukh | All 3 demo patients |
+| Nurse | Nurse Kavita Nair | All 3 demo patients |
+| Physiotherapist | Arjun Menon, PT | All 3 demo patients |
+| Family Caregiver | Priya Rao | Only `CE-PAT-1001`, subject to patient-controlled sharing permissions |
+
+### Demo Role Switching
+
+The top navigation bar includes a **Demo Role Switcher**.
+
+Evaluators can switch between demonstration roles at any time to explore different dashboards, permissions, and workflows without needing separate accounts.
+
+---
+
+## 🌐 Browser Compatibility & Speech Limitations
+
+CareEcho uses browser-native speech functionality, so actual recognition support depends on the browser and operating environment.
+
+| Capability | Details |
+|---|---|
+| Speech Recognition | Best supported in desktop and Android Chrome/Edge |
+| Speech Synthesis | Depends on available browser and operating-system voices |
+| Regional Accents | Best-effort recognition |
+| Elderly Speech Cadence | Adjustable pause tolerance |
+| Mixed Languages | Hinglish and Tanglish supported on a best-effort basis |
+| Manual Input | Available as a fallback |
+| Quick Demo Chips | Available when microphone access is unavailable |
+
+**Reliability fallback:** CareEcho always displays the raw recognized transcript so users can review and manually correct recognition errors before confirmation.
+
+Speech recognition may be unavailable in some browsers, including certain headless environments.
+
+---
+
+## 🔒 Safety, Security & Privacy Limitations
+
+CareEcho is a hackathon prototype. The following limitations must be considered before any real-world deployment.
+
+| Area | Current Prototype Limitation |
+|---|---|
+| Authentication | Role selection uses a header-based demo account switcher (`x-user-id`). |
+| Authorization | Demonstration role permissions are not a substitute for production-grade security. |
+| Clinical Validation | Escalation rules are illustrative and have not been clinically validated. |
+| Medical Advice | CareEcho does not diagnose, prescribe, or recommend medication dose modifications. |
+| Audio Privacy | Raw microphone audio is not recorded or stored by CareEcho. Browser speech services may independently process audio. |
+| Patient Data | All pre-seeded patients, prescriptions, and clinical logs are fictional. |
+| Deployment | Production deployment requires real authentication, session tokens, HTTPS, and appropriate security controls. |
+
+### Before Real-World Deployment
+
+The following would be necessary:
+
+1. Implement secure authentication and session management.
+2. Strengthen server-side authorization and patient data isolation.
+3. Review and clinically validate escalation rules with healthcare professionals.
+4. Implement production-grade encryption, monitoring, and secure backups.
+5. Conduct privacy, security, and regulatory compliance assessments.
+6. Validate speech recognition accuracy across languages, accents, and age groups.
+
+---
+
+## 🎯 Project Vision
+
+CareEcho aims to make patient communication more accessible, consistent, and actionable.
+
+By combining voice-first reporting, multilingual accessibility, structured documentation, and coordinated care workflows, it seeks to reduce the friction involved in everyday patient updates while helping authorized care teams maintain a clearer picture of patient recovery.
+
+**CareEcho — Because every patient deserves to be heard.**
+
+---
+
+<p align="center">
+  <strong>Built as a hackathon prototype.</strong>
+  <br/>
+  <sub>Fictional demonstration data only. Not intended for clinical use.</sub>
+</p>
