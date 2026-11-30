@@ -2,7 +2,7 @@
 
 > **Hackathon Prototype Notice:** CareEcho uses fictional demonstration data and demo role switching. It is **not** clinically certified, does **not** diagnose conditions, prescribe medications, or replace hospital medical records or emergency care.
 
-CareEcho helps patients — especially elderly individuals, postoperative patients, and people with limited mobility — communicate everyday health experiences through natural speech and converts those updates into structured, confirmed, timestamped records shared across authorized care teams.
+CareEcho helps patients — especially elderly individuals, postoperative patients, and people with limited mobility — communicate everyday health experiences through natural speech and converts those updates into structured, confirmed, timestamped records shared across authorized care teams..
 
 ## Key Features
 
